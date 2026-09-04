@@ -17,6 +17,9 @@
     NSArray *_supportedHosts;
     CDVPluginResult *_storedEvent;
     NSMutableDictionary<NSString *, NSString *> *_subscribers;
+    
+    //Save event in storage for app restarts with unsubscribed events
+    NSUserDefaults *userDefaults;
 }
 
 @end
@@ -35,8 +38,14 @@ static NSString *const PLUGIN_NAME = @"UniversalLinks";
     // Can be used for testing.
     // Just uncomment, close the app and reopen it. That will simulate application launch from the link.
 //    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onResume:) name:UIApplicationWillEnterForegroundNotification object:nil];
-  
-  [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(continueUserActivity:) name:UIApplicationContinueUserActivity object:nil];
+    
+    // Restore previous url if found
+    self->userDefaults = [[NSUserDefaults alloc] init];
+    NSURL *url = [self->userDefaults URLForKey:@"CULTmpURL"];
+    if (url) {
+        CULHost *host = [self findHostByURL:url];
+        [self storeEventWithHost:host originalURL:url];
+    }
 }
 
 //- (void)onResume:(NSNotification *)notification {
@@ -125,6 +134,7 @@ static NSString *const PLUGIN_NAME = @"UniversalLinks";
  */
 - (void)storeEventWithHost:(CULHost *)host originalURL:(NSURL *)originalUrl {
     _storedEvent = [CDVPluginResult resultWithHost:host originalURL:originalUrl];
+    [self->userDefaults setURL:originalUrl forKey:@"CULTmpURL"];
     [self tryToConsumeEvent];
 }
 
@@ -166,6 +176,7 @@ static NSString *const PLUGIN_NAME = @"UniversalLinks";
             NSString *callbackID = _subscribers[eventName];
             [self.commandDelegate sendPluginResult:_storedEvent callbackId:callbackID];
             _storedEvent = nil;
+            [self->userDefaults removeObjectForKey:@"CULTmpURL"];
             break;
         }
     }
