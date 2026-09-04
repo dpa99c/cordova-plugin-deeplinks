@@ -7,6 +7,7 @@ If file name has no changed - hook will do nothing.
 var path = require('path');
 var fs = require('fs');
 var ConfigXmlHelper = require('./lib/configXmlHelper.js');
+var entitlementsPath = require('./lib/ios/entitlementsPath.js');
 
 module.exports = function(ctx) {
   run(ctx);
@@ -30,11 +31,15 @@ function run(ctx) {
     return;
   }
 
-  console.log('Project name has changed. Renaming .entitlements file.');
+  var entitlementsDirectory = entitlementsPath.getEntitlementsDirectory(iosProjectFilePath, oldProjectName);
+  var oldEntitlementsFilePath = path.join(entitlementsDirectory, oldProjectName + '.entitlements');
+  var newEntitlementsFilePath = path.join(entitlementsDirectory, newProjectName + '.entitlements');
 
-  // if it does - rename it
-  var oldEntitlementsFilePath = path.join(iosProjectFilePath, oldProjectName, 'Resources', oldProjectName + '.entitlements');
-  var newEntitlementsFilePath = path.join(iosProjectFilePath, oldProjectName, 'Resources', newProjectName + '.entitlements');
+  if (!fs.existsSync(oldEntitlementsFilePath)) {
+    return;
+  }
+
+  console.log('Project name has changed. Renaming .entitlements file.');
 
   try {
     fs.renameSync(oldEntitlementsFilePath, newEntitlementsFilePath);

@@ -10,6 +10,7 @@ var path = require('path');
 var fs = require('fs');
 var plist = require('plist');
 var ConfigXmlHelper = require('../configXmlHelper.js');
+var entitlementsPath = require('./entitlementsPath.js');
 var ASSOCIATED_DOMAINS = 'com.apple.developer.associated-domains';
 var context;
 var projectName;
@@ -141,10 +142,7 @@ function domainsListEntryForHost(host) {
 function pathToEntitlementsFile() {
   const projectRoot = context.opts.projectRoot;
   const platformPath = path.join(projectRoot, 'platforms', 'ios');
-  const cordova_ios = require('cordova-ios');
-  const iosProject = new cordova_ios('ios', platformPath);
-  const infoPlistPath = path.join(iosProject.locations.xcodeCordovaProj);
-  return infoPlistPath;
+  return entitlementsPath.getProjectDirectory(platformPath, getProjectName());
 }
 
 /**

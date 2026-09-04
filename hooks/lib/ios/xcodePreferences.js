@@ -9,6 +9,7 @@ Which is:
 var path = require('path');
 var compare = require('node-version-compare');
 var ConfigXmlHelper = require('../configXmlHelper.js');
+var entitlementsPath = require('./entitlementsPath.js');
 var IOS_DEPLOYMENT_TARGET = '8.0';
 var COMMENT_KEY = /_comment$/;
 var context;
@@ -218,9 +219,9 @@ function projectRoot() {
 function pathToEntitlementsFile() {
   var configXmlHelper = new ConfigXmlHelper(context),
     projectName = configXmlHelper.getProjectName(),
-    fileName = projectName + '.entitlements';
+    platformPath = iosPlatformPath();
 
-  return path.join(projectName, 'Resources', fileName);
+  return entitlementsPath.getRelativeFilePath(platformPath, projectName);
 }
 
 // endregion
