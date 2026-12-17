@@ -6,12 +6,11 @@
 
 #import <Foundation/Foundation.h>
 #import <Cordova/CDVPlugin.h>
-#import "APPAppEventDelegate.h"
 
 /**
  *  Plugin main class.
  */
-@interface CULPlugin : CDVPlugin <APPAppEventDelegate>
+@interface CULPlugin : CDVPlugin
 
 /**
  *  Subscribe to event.
