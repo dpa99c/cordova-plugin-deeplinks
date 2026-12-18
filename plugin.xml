@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<plugin id="cordova-plugin-deeplinks" version="1.1.1" xmlns="http://apache.org/cordova/ns/plugins/1.0">
+<plugin id="cordova-plugin-deeplinks" version="1.1.2" xmlns="http://apache.org/cordova/ns/plugins/1.0">
 
   <name>Cordova Deeplinks Plugin</name>
   <description>
@@ -14,7 +14,7 @@
   <issue>https://github.com/e-imaxina/cordova-plugin-deeplinks/issues</issue>
 
   <engines>
-    <engine name="cordova-ios" version=">=7"></engine>
+    <engine name="cordova-ios" version=">=8"></engine>
     <engine name="cordova-android" version=">=13"></engine>
   </engines>
 
@@ -29,8 +29,6 @@
 
   <platform name="ios">
     <hook src="hooks/iosBeforePrepareHook.js" type="before_prepare" />
-
-    <dependency id="cordova-plugin-ios-app-delegate-events" version=">=2.0.1"/>
 
 <!-- Plugin inclusion in Cordova config.xml  -->
     <config-file parent="/*" target="config.xml">

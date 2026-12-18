@@ -11,7 +11,6 @@
 #import "CDVPluginResult+CULPlugin.h"
 #import "CDVInvokedUrlCommand+CULPlugin.h"
 #import "CULConfigJsonParser.h"
-#import "AppDelegate+APPAppEvent.h"
 
 @interface CULPlugin() {
     NSArray *_supportedHosts;
@@ -85,24 +84,11 @@ static NSString *const PLUGIN_NAME = @"UniversalLinks";
     _supportedHosts = nil;
     _subscribers = nil;
     _storedEvent = nil;
-  
-  [[NSNotificationCenter defaultCenter] removeObserver:self name:UIApplicationContinueUserActivity object:nil];
 
     [super onAppTerminate];
 }
 
 #pragma mark Private API
-
-- (void) continueUserActivity:(NSNotification*)notification{
-  
-     NSUserActivity* userActivity = notification.object;
-     // ignore activities that are not for Universal Links
-     if (![userActivity.activityType isEqualToString:NSUserActivityTypeBrowsingWeb] || userActivity.webpageURL == nil) {
-         return;
-     }
-
-    [self handleUserActivity:userActivity];
-}
 
 - (void)localInit {
     if (_supportedHosts) {
